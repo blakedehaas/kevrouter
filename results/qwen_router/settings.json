@@ -1,0 +1,13 @@
+{
+  "sizes": [
+    "0.8b",
+    "4b",
+    "9b"
+  ],
+  "training": "soft-target CE, 3 epochs, learning rate 2e-4, LoRA rank 16 alpha 32",
+  "train_records": 9193,
+  "selection": "13 next-token label logits",
+  "gpu": "A100 80GB",
+  "seed": 42,
+  "note": "Pilot gates base and training jobs; OOD is exploratory."
+}

@@ -1,0 +1,12 @@
+{
+  "records_seen": 27579,
+  "training_records": 9193,
+  "epochs": 3,
+  "steps": 3450,
+  "lr": 0.0002,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "train_seconds": 19246.04833737435,
+  "peak_gpu_bytes": 2223512576,
+  "pilot_projected_hours": null
+}

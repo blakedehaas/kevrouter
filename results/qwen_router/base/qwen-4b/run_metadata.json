@@ -1,0 +1,57 @@
+{
+  "size": "4b",
+  "variant": "base",
+  "base_model": "Qwen/Qwen3.5-4B-Base",
+  "revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+  "model_names": [
+    "deepseek-v3-0324",
+    "gpt-5-chat",
+    "deepseek-v3.1-terminus",
+    "intern-s1",
+    "qwen3-235b-a22b-2507",
+    "kimi-k2-0905",
+    "claude-sonnet-4",
+    "gemini-2.5-flash",
+    "qwen3-235b-a22b-thinking-2507",
+    "deepseek-r1-0528",
+    "glm-4.6",
+    "gpt-5",
+    "gemini-2.5-pro"
+  ],
+  "label_token_ids": [
+    357,
+    417,
+    351,
+    414,
+    458,
+    426,
+    469,
+    462,
+    353,
+    604,
+    710,
+    436,
+    380
+  ],
+  "train_state_token_limit": 1023,
+  "eval_state_token_limit": 2047,
+  "training_data": {
+    "records": 9193,
+    "sha256": "1c170e32544fe0e930a3374f850560dd650227c0677df067215a843b9a3dfec1",
+    "datasets": {
+      "AIME": 50,
+      "ArenaHard": 569,
+      "GPQA": 159,
+      "HLE": 1657,
+      "LiveCodeBench": 802,
+      "LiveMathBench": 97,
+      "MMLU-Pro": 2398,
+      "SimpleQA": 3461
+    }
+  },
+  "parameterization": "Qwen next-token label logits; no Kev pointer head",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "seed": 42,
+  "torch": "2.8.0+cu128",
+  "temperature": 1.0
+}

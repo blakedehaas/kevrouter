@@ -1,0 +1,76 @@
+{
+  "policies": {
+    "argmax": {
+      "total_queries": 1213,
+      "routing_accuracy": 42.29183841714757,
+      "optimal_match_rate": 7.1723000824402305,
+      "avg_cost_per_query_usd": 0.0007638203462489692,
+      "cost_per_correct_usd": 0.0018060703313840147
+    },
+    "cost_utility_mu_2.5": {
+      "total_queries": 1213,
+      "routing_accuracy": 42.29183841714757,
+      "optimal_match_rate": 7.1723000824402305,
+      "avg_cost_per_query_usd": 0.0007638203462489692,
+      "cost_per_correct_usd": 0.0018060703313840147
+    },
+    "paper_tier_gate_tau_0.6": {
+      "total_queries": 1213,
+      "routing_accuracy": 43.198680956306674,
+      "optimal_match_rate": 4.122011541632316,
+      "avg_cost_per_query_usd": 0.00744234469909316,
+      "cost_per_correct_usd": 0.017228175801526722
+    }
+  },
+  "argmax_by_benchmark": {
+    "AIME": {
+      "total": 5,
+      "correct": 4,
+      "cost": 0.00894645
+    },
+    "ArenaHard": {
+      "total": 73,
+      "correct": 36,
+      "cost": 0.08471469999999998
+    },
+    "GPQA": {
+      "total": 21,
+      "correct": 14,
+      "cost": 0.01808625
+    },
+    "HLE": {
+      "total": 212,
+      "correct": 7,
+      "cost": 0.19862807999999993
+    },
+    "LiveCodeBench": {
+      "total": 105,
+      "correct": 72,
+      "cost": 0.1399956
+    },
+    "LiveMathBench": {
+      "total": 13,
+      "correct": 3,
+      "cost": 0.022588760000000003
+    },
+    "MMLU-Pro": {
+      "total": 299,
+      "correct": 229,
+      "cost": 0.1907840099999999
+    },
+    "SWE-Bench": {
+      "total": 52,
+      "correct": 13,
+      "cost": 0.21525184
+    },
+    "SimpleQA": {
+      "total": 433,
+      "correct": 135,
+      "cost": 0.04751839
+    }
+  },
+  "latency": {
+    "mean_forward_ms": 118.65593136924718,
+    "mean_predictor_call_ms": 119.94195179760408
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "policies": {
+    "argmax": {
+      "total_queries": 278,
+      "routing_accuracy": 48.92086330935252,
+      "optimal_match_rate": 11.510791366906474,
+      "avg_cost_per_query_usd": 0.09641275607913667,
+      "cost_per_correct_usd": 0.19707901610294112
+    },
+    "cost_utility_mu_2.5": {
+      "total_queries": 278,
+      "routing_accuracy": 42.0863309352518,
+      "optimal_match_rate": 21.942446043165468,
+      "avg_cost_per_query_usd": 0.047425792985611524,
+      "cost_per_correct_usd": 0.11268692692307695
+    },
+    "paper_tier_gate_tau_0.6": {
+      "total_queries": 278,
+      "routing_accuracy": 50.0,
+      "optimal_match_rate": 5.39568345323741,
+      "avg_cost_per_query_usd": 0.10342319019784174,
+      "cost_per_correct_usd": 0.20684638039568348
+    }
+  },
+  "argmax_by_benchmark": {
+    "tau2-bench": {
+      "total": 278,
+      "correct": 136,
+      "cost": 26.802746189999993
+    }
+  },
+  "latency": {
+    "mean_forward_ms": 138.0248689025694,
+    "mean_predictor_call_ms": 139.4291513870812
+  }
+}

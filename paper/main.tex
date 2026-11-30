@@ -439,12 +439,54 @@ Fixed Qwen 235B & 53.42\% & 40.29\% & \$0.00083 \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:size_results} shows a substantial ID improvement from fine-tuning each larger router, but no clear accuracy advantage from increasing router size. The three-epoch 4B and 9B models chose different destinations on 519 of 1,213 ID records; 4B alone was correct on 66 and 9B alone on 68. Their similar aggregate accuracy therefore does not imply identical routing behavior. On OOD, the one-epoch 4B and 9B models chose Qwen 235B on all 278 records, explaining their identical 40.29\% accuracy.
+For Kev, Table~\ref{tab:size_results} shows a substantial ID improvement from fine-tuning each larger router, but no clear accuracy advantage from increasing router size. The three-epoch 4B and 9B models chose different destinations on 519 of 1,213 ID records; 4B alone was correct on 66 and 9B alone on 68. Their similar aggregate accuracy therefore does not imply identical routing behavior. On OOD, the one-epoch 4B and 9B models chose Qwen 235B on all 278 records, explaining their identical 40.29\% accuracy.
+
+\subsection{Qwen Language-Model Router Baseline}
+\label{subsec:qwen_router}
+
+We evaluated Qwen 3.5 Base at 0.8B, 4B, and 9B as a language-model router in both pretrained and LoRA-fine-tuned forms. The router is prompted with the request and descriptions of the 13 candidate destinations, each assigned a fixed single-token label A--M. We select a destination by scoring the corresponding next-token logits from the original Qwen language-model head and normalizing over candidate labels; this is a base-model label-scoring baseline, not an instruction-tuned chat model. At evaluation, probabilities are renormalized over candidates with recorded outcomes, excluding \texttt{gpt-5-chat} on OOD. Prompt wording and label-token priors may affect the pretrained baseline, and this offline candidate mask assumes knowledge of which benchmark outputs exist.
+
+The fine-tuned Qwen models use the same 9,193 admitted training records and cost-sensitive soft targets as the three-epoch Kev runs, with LoRA rank 16, $\alpha=32$, three epochs, learning rate $2\times10^{-4}$, batch size one, and eight accumulation steps. This minimizes soft-target cross-entropy over the 13 label logits; it is not the separate custom expected-cost loss proposed in the project plan. Training uses up to 1,023 Qwen tokens from the prepared request, while evaluation uses up to 2,047; the 4B/9B Kev routers use a pointer head and their own prompt and context processing. Thus, the results compare complete router systems, not an isolated head or pretraining effect. Each fine-tuned Qwen model was calibrated on the separate 500-record calibration split by bounded scalar minimization of soft-target negative log-likelihood; pretrained Qwen uses temperature 1. All three training runs processed 27,579 records across three epochs and completed successfully on an A100 80GB, with total job times of approximately 5.4, 7.4, and 7.5 hours for 0.8B, 4B, and 9B respectively.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Argmax routing comparison between Kev and Qwen. ID and OOD contain 1,213 and 278 records respectively; cost is mean recorded ID downstream cost per query and excludes router inference. Kev 0.8B results are historical aggregates from Table~\ref{tab:results_matrix}, without record-level predictions or an exact training manifest.}
+\label{tab:qwen_kev_matrix}
+\begin{tabular}{llrrr}
+\toprule
+\textbf{Router} & \textbf{Configuration} & \textbf{ID accuracy} & \textbf{OOD accuracy} & \textbf{ID cost} \\
+\midrule
+Kev 0.8B & Pretrained (historical) & 45.75\% & 15.47\% & \$0.00765 \\
+Kev 0.8B & Fine-tuned, 1 epoch (historical) & 56.72\% & 40.29\% & \$0.01447 \\
+Qwen 0.8B & Pretrained & 38.09\% & 32.73\% & \$0.00782 \\
+Qwen 0.8B & Fine-tuned, 3 epochs & 55.89\% & 61.51\% & \$0.01128 \\
+\midrule
+Kev 4B & Pretrained & 43.61\% & 41.01\% & \$0.00801 \\
+Kev 4B & Fine-tuned, 3 epochs & 56.14\% & 37.77\% & \$0.01118 \\
+Qwen 4B & Pretrained & 44.27\% & 7.19\% & \$0.00533 \\
+Qwen 4B & Fine-tuned, 3 epochs & 56.55\% & 39.21\% & \$0.01082 \\
+\midrule
+Kev 9B & Pretrained & 45.01\% & 9.71\% & \$0.00959 \\
+Kev 9B & Fine-tuned, 3 epochs & 56.31\% & 38.13\% & \$0.01115 \\
+Qwen 9B & Pretrained & 42.29\% & 7.19\% & \$0.00076 \\
+Qwen 9B & Fine-tuned, 3 epochs & 57.71\% & 48.92\% & \$0.01083 \\
+\midrule
+Fixed Qwen 235B & Always selected & 53.42\% & 40.29\% & \$0.00083 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:qwen_kev_matrix}, fine-tuning improves the Qwen routers on ID. The 9B Qwen router has the highest observed ID accuracy among these argmax router configurations, at 57.71\%, versus 56.31\% for Kev 9B. A paired 5,000-resample query-hash-cluster bootstrap (seed 42) gives a Qwen-minus-Kev difference of $+1.40$ percentage points with a 95\% percentile interval of $[-0.58,+3.46]$; Qwen alone succeeds on 88 ID records and Kev alone on 71. At 4B the difference is $+0.41$ points with interval $[-1.73,+2.56]$. These intervals condition on the saved models, and do not establish a clear advantage for either router family.
+
+The fixed $\mu=2.5$ cost-utility policy yields ID accuracies of 52.84\%, 52.27\%, and 52.43\% for fine-tuned Qwen 0.8B, 4B, and 9B, at recorded mean costs of \$0.00168, \$0.00235, and \$0.00217 per query respectively. Fixed Qwen 235B achieves 53.42\% at \$0.00083, outperforming each of these observed operating points in both metrics. This comparison does not rule out other cost-policy settings.
+
+Fine-tuned Qwen 0.8B obtains 61.51\% OOD accuracy at \$0.10058 per query, choosing Qwen 235B Thinking on 125 records and Kimi K2 on 121. Fixed Qwen 235B Thinking achieves 53.60\% at \$0.10230; the paired query-hash-cluster bootstrap interval for the router's $+7.91$-point difference is $[-5.64,+18.37]$. Fixed GPT-5 reaches 70.14\% at \$0.22185. The OOD test has 278 records but only 167 distinct query hashes; results are exploratory and do not establish a generalization advantage.
 
 \subsection{Development-Selected Cost Policies}
 \label{subsec:cost_curves}
 
-Using saved calibrated probabilities from the three-epoch runs, we swept 503 values of $\mu$: zero, a logarithmic grid from $10^{-4}$ to 100, and 2.5. For each router and each prespecified development average-cost budget of \$0.001, \$0.002, \$0.005, \$0.010 and \$0.020 per query, we selected the highest-accuracy eligible setting on the 715-record development set, breaking ties by lower cost and then lower $\mu$. The fixed model cost proxies in the decision rule differ from the per-query recorded costs used to evaluate mean expenditure. An empirical budget on development is not a per-query guarantee and need not hold on other distributions. ID and OOD results had already been inspected before this analysis and are not fresh confirmation sets.
+Using saved calibrated probabilities from the three-epoch Kev runs, we swept 503 values of $\mu$: zero, a logarithmic grid from $10^{-4}$ to 100, and 2.5. For each router and each prespecified development average-cost budget of \$0.001, \$0.002, \$0.005, \$0.010 and \$0.020 per query, we selected the highest-accuracy eligible setting on the 715-record development set, breaking ties by lower cost and then lower $\mu$. The fixed model cost proxies in the decision rule differ from the per-query recorded costs used to evaluate mean expenditure. An empirical budget on development is not a per-query guarantee and need not hold on other distributions. ID and OOD results had already been inspected before this analysis and are not fresh confirmation sets.
 
 \begin{table}[t]
 \centering
@@ -506,14 +548,14 @@ OOD contains 278 records with 167 distinct query hashes; bootstrap resampling cl
 % ==============================================================================
 \section{Discussion}
 \label{sec:discussion}
-Fine-tuning improves ID accuracy for both larger routers, but the observed 4B--9B difference is small and uncertain. The trade-off with fixed-model baselines is central: argmax routing improves ID accuracy over fixed Qwen at substantially greater recorded downstream cost, while the selected cheaper operating point does not establish an accuracy improvement. On OOD, the near-constant Kimi tier-gate choice illustrates why comparisons against several fixed candidates are necessary. The original 0.8B per-record outputs and exact training manifest are unavailable, the test sets have been examined repeatedly, and the two larger-model training configurations vary both epoch count and learning rate. These limitations prevent a controlled scaling or generalization claim.
+Fine-tuning improves ID accuracy for both router families. Qwen 9B has the highest observed ID argmax accuracy, but its paired difference from Kev 9B remains uncertain, and the two families differ in prompts and scoring heads. The trade-off with fixed-model baselines is central: argmax routing improves ID accuracy over fixed Qwen at substantially greater recorded downstream cost, while the selected cheaper operating point does not establish an accuracy improvement. On OOD, the near-constant Kimi tier-gate choice illustrates why comparisons against several fixed candidates are necessary. The original 0.8B per-record outputs and exact training manifest are unavailable, the test sets have been examined repeatedly, and the two larger-model training configurations vary both epoch count and learning rate. These limitations prevent a controlled scaling or generalization claim.
 
 % ==============================================================================
 % SECTION 7: CONCLUSION
 % ==============================================================================
 \section{Conclusion}
 \label{sec:conclusion}
-On LLMRouterBench, fine-tuned 4B and 9B Kev routers achieve approximately 56--57\% ID argmax accuracy, close to the previously reported 0.8B result. The 9B router improves ID accuracy over always choosing Qwen in a paired analysis, but at considerably higher recorded downstream cost. Development-selected cost policies and OOD fixed-model comparisons show that a routing benefit depends on the operating point and baseline. Independent held-out evaluation and controlled training ablations are needed to assess stability and generalization.
+On LLMRouterBench, fine-tuned Kev and Qwen 4B and 9B routers achieve approximately 56--58\% ID argmax accuracy. Qwen 9B attains the highest observed ID accuracy, but the paired comparison with Kev 9B is inconclusive. Both families incur substantially higher downstream cost than fixed Qwen 235B at their argmax operating points. The Qwen 0.8B OOD result is promising but exploratory and uncertain against stronger fixed baselines. Independent held-out evaluation and controlled training ablations are needed to assess stability and generalization.
 
 \end{document}
 
