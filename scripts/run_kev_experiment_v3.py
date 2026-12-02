@@ -13,7 +13,8 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("KEV_PROJECT_ROOT", Path(__file__).resolve().parent.parent))
 DATA = ROOT / "data/experiments/kev_4b_9b_v3"
-MODELS = {"4b": ("4B", "1001bb4d826a52d1f399e183466143f4da7b741b"),
+MODELS = {"0.8b": ("0.8B", "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"),
+          "4b": ("4B", "1001bb4d826a52d1f399e183466143f4da7b741b"),
           "9b": ("9B", "68c46c4b3498877f3ef123c856ecfde50c39f404")}
 CONTEXT = {"max_state": 2048, "max_branch": 2048, "max_packed": 4096}
 COSTS = {"deepseek-v3-0324": .0020, "gpt-5-chat": .0022,

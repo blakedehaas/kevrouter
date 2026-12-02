@@ -99,23 +99,27 @@ Using saved calibrated probabilities, 503 values of $\mu \in [0, 100]$ were swep
 semester_project/
 ├── PROJECT_PROPOSAL.md                           # Initial project proposal & compute math
 ├── README.md                                     # Project overview, full results & quickstart
+├── requirements.txt                              # Python dependencies
+├── setup_env.sh / setup_env.ps1                  # Cluster (Linux) & local (Windows) environment setup
 ├── paper/
 │   ├── main.tex / main.pdf                       # Research paper draft with all experiments & CIs
 │   └── figures/                                  # Paper accuracy-cost figures (ID & OOD)
 ├── poster/
-│   ├── KevRouter_Poster_Final.pptx / .pdf / .png # 48"x36" CU Boulder poster presentation
-│   ├── QA_PREP_GUIDE.md                          # Round-robin Q&A defense guide
 │   └── figures/                                  # 300-DPI poster & README figures
 ├── results/qwen_router/                          # Verified Qwen 3.5 Base & FT metrics & metadata
 ├── outputs/analysis/kev-routing-2026-11-10/      # Verified Kev 4B/9B sweeps, CIs & REPORT.md
 ├── scripts/
-│   ├── download_data.py / build_dataset.py       # Dataset download, dedup & doubly stratified splits
-│   ├── run_kev_experiment_v3.py / .slurm         # Reproducible A100 Kev 4B/9B train, cal & eval
-│   ├── run_qwen_router.py / .slurm               # Reproducible A100 Qwen 0.8B/4B/9B router pipeline
+│   ├── download_data.py / download_models.py     # Dataset & model weight downloaders
+│   ├── build_dataset.py / run_eda.py             # Deduplication, doubly stratified splits & EDA
+│   ├── prepare_experiment_data.py                # Build v1 Kev JSONL splits & calibration partition
+│   ├── prepare_kev_experiment_v3.py              # Apply exact Qwen-tokenizer 1,024-token filter (9,193 train)
+│   ├── run_kev_experiment_v3.py / .slurm         # Reproducible Kev 0.8B/4B/9B train, cal & eval
+│   ├── run_qwen_router.py / .slurm               # Reproducible Qwen 0.8B/4B/9B next-token router pipeline
 │   ├── analyze_kev_results.py                    # 503-pt mu sweep & 5,000-resample paired bootstrap
-│   ├── generate_poster_figures.py                # Reproduces all 5 poster/README figures
-│   └── build_poster_pptx.py                      # Reproduces 48"x36" PowerPoint poster
-└── src/                                          # Core data pipeline, Kev training & evaluation modules
+│   └── generate_poster_figures.py                # Reproduces all 5 poster/README figures
+└── src/
+    ├── data/                                     # Dataset download, splitting, Kev formatting & EDA modules
+    └── models/download_models.py                 # Hugging Face Kev checkpoint downloader
 ```
 
 ---
@@ -127,17 +131,19 @@ semester_project/
 bash setup_env.sh
 source kevrouter_venv/bin/activate
 
-# Download & extract LLMRouterBench (~1.28 GB)
+# Download & extract LLMRouterBench (~1.28 GB) and Kev checkpoints
 python scripts/download_data.py
+python scripts/download_models.py
 
-# Deduplicate, align 13 models, build doubly stratified 80/10/10 splits
+# Deduplicate, align 13 models, build doubly stratified 80/10/10 splits & exact v3 training partition
 python scripts/build_dataset.py
-python scripts/convert_to_kev.py
+python scripts/prepare_experiment_data.py --output-dir data/experiments/kev_4b_9b_v1
+python scripts/prepare_kev_experiment_v3.py
 ```
 
-### 2. Reproducing Cluster Experiments (CU Alpine / Slurm A100)
+### 2. Reproducing Experiments (CU Alpine A100 / Local GPU)
 ```bash
-# Kev 4B & 9B (base, pilot, and 3-epoch fine-tuning + calibration + evaluation)
+# Kev 0.8B, 4B & 9B (base, pilot, and 3-epoch fine-tuning + calibration + evaluation)
 sbatch scripts/run_kev_experiment_v3.slurm
 
 # Qwen 3.5 0.8B, 4B & 9B next-token router baseline
@@ -147,8 +153,7 @@ sbatch scripts/run_qwen_router.slurm
 python scripts/analyze_kev_results.py
 ```
 
-### 3. Reproducing Poster Figures & 48"×36" Poster Deck
+### 3. Reproducing Poster & README Figures
 ```bash
 python scripts/generate_poster_figures.py
-python scripts/build_poster_pptx.py
 ```
