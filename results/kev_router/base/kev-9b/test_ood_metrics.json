@@ -1,0 +1,54 @@
+{
+  "policies": {
+    "argmax": {
+      "total_queries": 278,
+      "routing_accuracy": 9.712230215827338,
+      "optimal_match_rate": 3.597122302158273,
+      "avg_cost_per_query_usd": 0.03956393003597122,
+      "cost_per_correct_usd": 0.4073619462962963,
+      "by_benchmark": {
+        "tau2-bench": {
+          "total": 278,
+          "correct": 27,
+          "optimal": 10,
+          "cost": 10.99877255
+        }
+      }
+    },
+    "cost_utility_mu_2.5": {
+      "total_queries": 278,
+      "routing_accuracy": 9.712230215827338,
+      "optimal_match_rate": 5.0359712230215825,
+      "avg_cost_per_query_usd": 0.031182080971223023,
+      "cost_per_correct_usd": 0.3210599448148148,
+      "by_benchmark": {
+        "tau2-bench": {
+          "total": 278,
+          "correct": 27,
+          "optimal": 14,
+          "cost": 8.66861851
+        }
+      }
+    },
+    "paper_tier_gate_tau_0.6": {
+      "total_queries": 278,
+      "routing_accuracy": 51.43884892086331,
+      "optimal_match_rate": 5.39568345323741,
+      "avg_cost_per_query_usd": 0.28630727003597145,
+      "cost_per_correct_usd": 0.5565973501398606,
+      "by_benchmark": {
+        "tau2-bench": {
+          "total": 278,
+          "correct": 143,
+          "optimal": 15,
+          "cost": 79.59342107000006
+        }
+      }
+    }
+  },
+  "latency": {
+    "mean_forward_ms": 130.81254985136576,
+    "mean_predictor_call_ms": 132.65504926215294
+  },
+  "policy_note": "Tier gate follows paper's flagship-only fallback; v1 used overall argmax."
+}

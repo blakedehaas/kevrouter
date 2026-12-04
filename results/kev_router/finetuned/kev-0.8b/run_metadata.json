@@ -1,0 +1,213 @@
+{
+  "size": "0.8b",
+  "variant": "finetuned",
+  "pilot": false,
+  "job_id": null,
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "torch": "2.14.1+cu132",
+  "base_revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "runner_sha256": "b28694c4f6349e2405f6c02592e70c697d51149638f46f15b09b58638be258e8",
+  "data_manifest": {
+    "seed": 42,
+    "calibration_size": 500,
+    "max_tokens_cl100k_base": 1024,
+    "splits": {
+      "train": {
+        "records": 9193,
+        "sha256": "e607df2b1984a37ef9a5c74f3754e5057095c9015f644ef1c9ee366d6a1883e5",
+        "datasets": {
+          "AIME": 50,
+          "ArenaHard": 569,
+          "GPQA": 159,
+          "HLE": 1657,
+          "LiveCodeBench": 802,
+          "LiveMathBench": 97,
+          "MMLU-Pro": 2398,
+          "SimpleQA": 3461
+        }
+      },
+      "val": {
+        "records": 1215,
+        "sha256": "3943bf179907d6a0e5c3de8069ad234dbe36f6fd94890b72a5002c5242e21ecb",
+        "datasets": {
+          "AIME": 5,
+          "ArenaHard": 76,
+          "GPQA": 18,
+          "HLE": 218,
+          "LiveCodeBench": 105,
+          "LiveMathBench": 11,
+          "MMLU-Pro": 300,
+          "SWE-Bench": 50,
+          "SimpleQA": 432
+        }
+      },
+      "calibration": {
+        "records": 500,
+        "sha256": "53b39b5391112fd1ecb8ab923811b6fc24cb14fb3df96fcd327163e90dfb3310",
+        "datasets": {
+          "AIME": 2,
+          "ArenaHard": 31,
+          "GPQA": 7,
+          "HLE": 90,
+          "LiveCodeBench": 43,
+          "LiveMathBench": 5,
+          "MMLU-Pro": 123,
+          "SWE-Bench": 21,
+          "SimpleQA": 178
+        }
+      },
+      "development": {
+        "records": 715,
+        "sha256": "439bde7cbf1d243a8ef7e4cbdd67486c23db386ea21dea0ae5c4031f9f8ba8cc",
+        "datasets": {
+          "AIME": 3,
+          "ArenaHard": 45,
+          "GPQA": 11,
+          "HLE": 128,
+          "LiveCodeBench": 62,
+          "LiveMathBench": 6,
+          "MMLU-Pro": 177,
+          "SWE-Bench": 29,
+          "SimpleQA": 254
+        }
+      },
+      "test_id": {
+        "records": 1213,
+        "sha256": "fd46a891c85d8536b92eee2ecf4e011708a0713e986bbc13cfee5b920feb8c93",
+        "datasets": {
+          "AIME": 5,
+          "ArenaHard": 73,
+          "GPQA": 21,
+          "HLE": 212,
+          "LiveCodeBench": 105,
+          "LiveMathBench": 13,
+          "MMLU-Pro": 299,
+          "SWE-Bench": 52,
+          "SimpleQA": 433
+        }
+      },
+      "test_ood": {
+        "records": 278,
+        "sha256": "b2a98c98d6ed08a01d8ea4251e783548e61254e7d3b30a7611a5a409101db3b4",
+        "datasets": {
+          "tau2-bench": 278
+        }
+      },
+      "pilot_train": {
+        "records": 96,
+        "sha256": "dcfdeb50e880b3f794f6a95b2a02ac114a59401ad9e81e1eafb1a7ac4195db64",
+        "datasets": {
+          "AIME": 12,
+          "ArenaHard": 12,
+          "GPQA": 12,
+          "HLE": 12,
+          "LiveCodeBench": 12,
+          "LiveMathBench": 12,
+          "MMLU-Pro": 12,
+          "SimpleQA": 12
+        }
+      }
+    },
+    "version": 3,
+    "training_admission": {
+      "tokenizer_sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+      "max_state": 1024,
+      "max_branch": 1664,
+      "max_packed": 2688,
+      "original_records": 9738,
+      "kept_by_dataset": {
+        "AIME": 50,
+        "ArenaHard": 569,
+        "GPQA": 159,
+        "HLE": 1657,
+        "LiveCodeBench": 802,
+        "LiveMathBench": 97,
+        "MMLU-Pro": 2398,
+        "SimpleQA": 3461
+      },
+      "dropped_by_dataset": {
+        "ArenaHard": 31,
+        "HLE": 71,
+        "LiveCodeBench": 43,
+        "MMLU-Pro": 2,
+        "SWE-Bench": 398
+      },
+      "note": "Matches the input and Qwen-token admission used by the v1 0.8B-style run."
+    }
+  },
+  "eval_dtype": "bfloat16",
+  "context": {
+    "max_state": 2048,
+    "max_branch": 2048,
+    "max_packed": 4096
+  },
+  "training_command": [
+    "C:\\Users\\realb\\OneDrive\\Desktop\\School\\AI Engineering\\assignments\\assignment-5\\.venv\\Scripts\\python.exe",
+    "-m",
+    "kev.train",
+    "--base",
+    "Qwen/Qwen3.5-0.8B-Base",
+    "--base_revision",
+    "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "--data",
+    "C:\\Users\\realb\\OneDrive\\Desktop\\School\\AI Engineering\\semester_project\\data\\experiments\\kev_4b_9b_v3\\train.jsonl",
+    "--init_from",
+    "C:\\Users\\realb\\OneDrive\\Desktop\\School\\AI Engineering\\semester_project\\models\\kev-0.8b",
+    "--epochs",
+    "3",
+    "--lr",
+    "0.0002",
+    "--lora",
+    "16",
+    "--batch",
+    "1",
+    "--accum",
+    "8",
+    "--max_state",
+    "1024",
+    "--device",
+    "cuda",
+    "--dtype",
+    "bf16",
+    "--weights_dtype",
+    "bf16",
+    "--checkpointing",
+    "1",
+    "--out",
+    "C:\\Users\\realb\\OneDrive\\Desktop\\School\\AI Engineering\\semester_project\\outputs\\experiments\\kev-0.8b-v3-local\\finetuned\\checkpoint"
+  ],
+  "training_seconds": 12523.467013597488,
+  "predictor_environment": {
+    "packages": {
+      "torch": "2.14.1+cu132",
+      "transformers": "5.22.1",
+      "peft": "0.21.2",
+      "flash-linear-attention": null,
+      "triton": null,
+      "causal-conv1d": null,
+      "mlx": null,
+      "mlx-lm": null
+    },
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "backend": "torch",
+    "dtype": "bfloat16",
+    "triton_f32_default": null,
+    "attention": "sdpa",
+    "deltanet": {
+      "forward": "transformers.models.qwen3_5.modeling_qwen3_5.Qwen3_5GatedDeltaNet.forward",
+      "causal_conv1d_fn": "transformers.models.qwen3_5.modeling_qwen3_5.causal_conv1d_fn",
+      "torch_chunk_gated_delta_rule": "transformers.models.qwen3_5.modeling_qwen3_5.torch_chunk_gated_delta_rule"
+    }
+  },
+  "calibration_temperature": 1.9079203139149679,
+  "calibration_fit": {
+    "loss": 2.423757141178967,
+    "method": "soft-target NLL / L-BFGS-B",
+    "log_temperature_bounds": [
+      -5.0,
+      5.0
+    ]
+  },
+  "calibrated_head_sha256": "fd24362fce2e505d49c803c21c9a502fe895f1c67356542431fbfe7b5540dbb1"
+}

@@ -49,7 +49,6 @@ outputs/checkpoints/
 wandb/
 .opik/
 logs/
-skills/kev-finetune/kev_repo/
 
 # IDE / OS
 .vscode/

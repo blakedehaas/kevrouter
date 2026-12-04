@@ -1,0 +1,44 @@
+{
+  "wall_seconds": 33342.55681371689,
+  "records_seen": 27579,
+  "requested_records": 27579,
+  "truncated_records": 0,
+  "rejected_records": 0,
+  "optimizer_steps": 3450,
+  "forward_tokens": 17576325,
+  "optimizer_seconds": 25.33406138420105,
+  "resume_seconds": [],
+  "resume_write_seconds": [],
+  "world_size": 1,
+  "backbone_save_seconds": 1.6,
+  "snapshots": [],
+  "grad_norm": [
+    {
+      "epoch": 0,
+      "steps": 1150,
+      "mean": 1.9099192130434783,
+      "max": 25.168427,
+      "clipped_steps": 973
+    },
+    {
+      "epoch": 1,
+      "steps": 1150,
+      "mean": 2.4294304017391304,
+      "max": 18.7544,
+      "clipped_steps": 1055
+    },
+    {
+      "epoch": 2,
+      "steps": 1150,
+      "mean": 4.808785885217391,
+      "max": 37.315575,
+      "clipped_steps": 1111
+    }
+  ],
+  "weights": "lora",
+  "peak_device_bytes": 18186513920,
+  "device": "cuda",
+  "dtype": "bf16",
+  "batch": 1,
+  "peak_rss_bytes": 13666177024
+}

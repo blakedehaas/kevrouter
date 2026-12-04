@@ -1,0 +1,213 @@
+{
+  "size": "4b",
+  "variant": "finetuned",
+  "pilot": false,
+  "job_id": "35396472",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "torch": "2.8.0+cu128",
+  "base_revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+  "runner_sha256": "38e6d2f3fb94493447d3f0a9e2619cdcfe588dc77b4098bb47067de9bb1dd35e",
+  "data_manifest": {
+    "seed": 42,
+    "calibration_size": 500,
+    "max_tokens_cl100k_base": 1024,
+    "splits": {
+      "train": {
+        "records": 9193,
+        "sha256": "1c170e32544fe0e930a3374f850560dd650227c0677df067215a843b9a3dfec1",
+        "datasets": {
+          "AIME": 50,
+          "ArenaHard": 569,
+          "GPQA": 159,
+          "HLE": 1657,
+          "LiveCodeBench": 802,
+          "LiveMathBench": 97,
+          "MMLU-Pro": 2398,
+          "SimpleQA": 3461
+        }
+      },
+      "val": {
+        "records": 1215,
+        "sha256": "01316115c3c420f8a67212f0043fde4bf6832ef1b2b5cb5eea5dfe92c4e282b4",
+        "datasets": {
+          "AIME": 5,
+          "ArenaHard": 76,
+          "GPQA": 18,
+          "HLE": 218,
+          "LiveCodeBench": 105,
+          "LiveMathBench": 11,
+          "MMLU-Pro": 300,
+          "SWE-Bench": 50,
+          "SimpleQA": 432
+        }
+      },
+      "calibration": {
+        "records": 500,
+        "sha256": "8bb42adcfa6b4d831a8c7e106118c78f25be11ad781dfcd03118d60465b14534",
+        "datasets": {
+          "AIME": 2,
+          "ArenaHard": 31,
+          "GPQA": 7,
+          "HLE": 90,
+          "LiveCodeBench": 43,
+          "LiveMathBench": 5,
+          "MMLU-Pro": 123,
+          "SWE-Bench": 21,
+          "SimpleQA": 178
+        }
+      },
+      "development": {
+        "records": 715,
+        "sha256": "f65d50871c8e36ee2de34f5bbd718b8e6199fd9ce44f5e96759699e6baa92ec1",
+        "datasets": {
+          "AIME": 3,
+          "ArenaHard": 45,
+          "GPQA": 11,
+          "HLE": 128,
+          "LiveCodeBench": 62,
+          "LiveMathBench": 6,
+          "MMLU-Pro": 177,
+          "SWE-Bench": 29,
+          "SimpleQA": 254
+        }
+      },
+      "test_id": {
+        "records": 1213,
+        "sha256": "27412e7ce48408b36decd1e546e4f95dd80beada8984c722bc6418ce951060e6",
+        "datasets": {
+          "AIME": 5,
+          "ArenaHard": 73,
+          "GPQA": 21,
+          "HLE": 212,
+          "LiveCodeBench": 105,
+          "LiveMathBench": 13,
+          "MMLU-Pro": 299,
+          "SWE-Bench": 52,
+          "SimpleQA": 433
+        }
+      },
+      "test_ood": {
+        "records": 278,
+        "sha256": "047a13f315af131e97321db1657f5cc014f46d322f1beee06dfe6680cde0605a",
+        "datasets": {
+          "tau2-bench": 278
+        }
+      },
+      "pilot_train": {
+        "records": 96,
+        "sha256": "a7e375ef8cb7772e37bc90080d74425de72cbaf9faf3bcce49d8cdfe60c846ed",
+        "datasets": {
+          "AIME": 12,
+          "ArenaHard": 12,
+          "GPQA": 12,
+          "HLE": 12,
+          "LiveCodeBench": 12,
+          "LiveMathBench": 12,
+          "MMLU-Pro": 12,
+          "SimpleQA": 12
+        }
+      }
+    },
+    "version": 3,
+    "training_admission": {
+      "tokenizer_sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+      "max_state": 1024,
+      "max_branch": 1664,
+      "max_packed": 2688,
+      "original_records": 9738,
+      "kept_by_dataset": {
+        "AIME": 50,
+        "ArenaHard": 569,
+        "GPQA": 159,
+        "HLE": 1657,
+        "LiveCodeBench": 802,
+        "LiveMathBench": 97,
+        "MMLU-Pro": 2398,
+        "SimpleQA": 3461
+      },
+      "dropped_by_dataset": {
+        "ArenaHard": 31,
+        "HLE": 71,
+        "LiveCodeBench": 43,
+        "MMLU-Pro": 2,
+        "SWE-Bench": 398
+      },
+      "note": "Matches the input and Qwen-token admission used by the v1 0.8B-style run."
+    }
+  },
+  "eval_dtype": "bfloat16",
+  "context": {
+    "max_state": 2048,
+    "max_branch": 2048,
+    "max_packed": 4096
+  },
+  "training_command": [
+    "/projects/abdu6273/kevrouter/kevrouter_venv/bin/python",
+    "-m",
+    "kev.train",
+    "--base",
+    "Qwen/Qwen3.5-4B-Base",
+    "--base_revision",
+    "1001bb4d826a52d1f399e183466143f4da7b741b",
+    "--data",
+    "/projects/abdu6273/kevrouter/data/experiments/kev_4b_9b_v3/train.jsonl",
+    "--init_from",
+    "/projects/abdu6273/kevrouter/models/kev-4b",
+    "--epochs",
+    "3",
+    "--lr",
+    "0.0002",
+    "--lora",
+    "16",
+    "--batch",
+    "1",
+    "--accum",
+    "8",
+    "--max_state",
+    "1024",
+    "--device",
+    "cuda",
+    "--dtype",
+    "bf16",
+    "--weights_dtype",
+    "bf16",
+    "--checkpointing",
+    "1",
+    "--out",
+    "/projects/abdu6273/kevrouter/outputs/experiments/kev-4b-9b-v3-g13qWFcv/finetuned/kev-4b-finetuned/checkpoint"
+  ],
+  "training_seconds": 33959.40599942207,
+  "predictor_environment": {
+    "packages": {
+      "torch": "2.8.0+cu128",
+      "transformers": "5.22.2",
+      "peft": "0.21.2",
+      "flash-linear-attention": null,
+      "triton": "3.4.0",
+      "causal-conv1d": null,
+      "mlx": null,
+      "mlx-lm": null
+    },
+    "device": "cuda",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "backend": "torch",
+    "dtype": "bfloat16",
+    "triton_f32_default": null,
+    "attention": "sdpa",
+    "deltanet": {
+      "forward": "transformers.models.qwen3_5.modeling_qwen3_5.Qwen3_5GatedDeltaNet.forward",
+      "causal_conv1d_fn": "transformers.models.qwen3_5.modeling_qwen3_5.causal_conv1d_fn",
+      "torch_chunk_gated_delta_rule": "transformers.models.qwen3_5.modeling_qwen3_5.torch_chunk_gated_delta_rule"
+    }
+  },
+  "calibration_temperature": 2.18955345150493,
+  "calibration_fit": {
+    "loss": 2.433090928126981,
+    "method": "soft-target NLL / L-BFGS-B",
+    "log_temperature_bounds": [
+      -5.0,
+      5.0
+    ]
+  },
+  "calibrated_head_sha256": "a803d0694f8ec36177ff08c4c029d832fe364ed0d43b956f39f601744a1a063e"
+}
